@@ -40,7 +40,48 @@ def _write_config(tmp_path):
             "gate_fail": "rp-qg1-fail",
             "auto_rice": "rp-qg1-auto-rice",
         },
-        "checks": {"hard_checks": []},
+        "checks": {
+            "hard_checks": [
+                {
+                    "name": "has_pm",
+                    "type": "field_present",
+                    "fields": ["customfield_10469"],
+                },
+                {
+                    "name": "has_target_version",
+                    "type": "field_present",
+                    "fields": ["customfield_10855"],
+                },
+                {
+                    "name": "has_release_type",
+                    "type": "field_present",
+                    "fields": ["customfield_10851"],
+                },
+                {
+                    "name": "has_delivery_owner",
+                    "type": "field_present",
+                    "fields": ["assignee"],
+                },
+                {
+                    "name": "has_sign_off",
+                    "type": "label_present",
+                    "ai_first_only": True,
+                    "labels": ["strat-creator-human-sign-off"],
+                },
+                {
+                    "name": "has_docs_impact",
+                    "type": "docs_impact",
+                    "docs_required_field": "customfield_10665",
+                    "documentation_component": "Documentation",
+                },
+                {
+                    "name": "has_fix_version",
+                    "type": "field_present",
+                    "fields": ["fixVersions"],
+                    "requires_field": "customfield_10855",
+                },
+            ]
+        },
     }
     cfg = tmp_path / "pipeline-settings.yaml"
     cfg.write_text(
