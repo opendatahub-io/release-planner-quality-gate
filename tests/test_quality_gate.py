@@ -868,8 +868,10 @@ class TestLoadConfig:
     def test_load_pipeline_settings(self):
         config = load_config()
         scopes = config["jql"]["scopes"]
-        assert {"project": "RHAISTRAT", "issuetypes": ["Feature", "Initiative"]} in scopes
-        assert {"project": "AIPCC", "issuetypes": ["Feature"]} in scopes
+        assert config["jql"]["scopes"] == [
+            {"project": "RHAISTRAT", "issuetypes": ["Feature"]},
+            {"project": "AIPCC", "issuetypes": ["Feature"]},
+        ]
         assert config["jql"].get("required_labels") in ([], None)
         assert "Cancelled" in config["jql"]["excluded_statuses"]
         assert config["jql"].get("target_versions_from_calendar") is True
@@ -951,6 +953,13 @@ class TestLoadConfig:
         }
         with pytest.raises(ValueError, match="does not match"):
             validate_active_checks(config)
+
+    def test_shipped_jql_never_mentions_initiative(self):
+        """Pin the rendered JQL: no scope re-adds Initiative."""
+        jql = build_jql(load_config(),
+                        resolved_versions=["3.8 GA RHOAI RELEASE"])
+        assert "Initiative" not in jql
+        assert "issuetype = Feature" in jql
 
     def test_discovery_does_not_skip_prior_passes(self):
         """rp-qg1-pass must stay in scope so criteria changes revalidate."""

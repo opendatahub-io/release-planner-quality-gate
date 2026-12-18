@@ -1,16 +1,20 @@
 # Release Quality Gate 1: Feature Definition of Ready for Planning
 # Aligns to the agreed seven-item FPDoR checklist.
-# JQL discovery: planning Features in RHAISTRAT + AIPCC with a Target Version
+# JQL discovery: planning Features in RHAISTRAT + AIPCC (Initiatives excluded) with a Target Version
 # pointing at a release whose code freeze is still in the future (bare 3.*
 # names from config/release-calendar.json), plus Features with a blank Target
 # Version so the missing field can be reported. Human sign-off is a hard check
 # for AI First Features — not a discovery filter.
 jql:
-  # Features remain in RHAISTRAT; engineering Epics and below may live in
-  # other projects and are not inspected by QG1.
+  # Features only. Most Initiatives are engineering-only work that does not
+  # pass through the RFE or STRAT pipeline; on the current scope only 2 of
+  # 408 in-scope Initiatives carry a strat-creator-* label (both are RFE
+  # fixtures). The checks are not type-aware and some Initiatives do carry
+  # the fields, so this is a scope decision, not a correctness fix; the
+  # seven checks stay type-unaware and stay correct for Features. See PR #18.
   scopes:
     - project: RHAISTRAT
-      issuetypes: [Feature, Initiative]
+      issuetypes: [Feature]
     - project: AIPCC
       issuetypes: [Feature]
   required_labels: []
